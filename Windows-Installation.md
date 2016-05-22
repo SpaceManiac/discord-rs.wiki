@@ -6,6 +6,7 @@ Following is a comprehensive guide to compiling discord-rs on Windows using MSYS
 3. Run the installer, following the instructions on that page for installing updates.
 	1. Choose a relatively short path with no spaces (say, `C:\msys64` or `D:\tools\msys2`)
 	2. If asked to restart MSYS, close the shell window and re-open it from the start menu. Any of the three choices will work for now.
+	3. **Note:** Some MSYS versions have a bug where running a shell will open two windows. Use the one with the purple "M" logo, and close the other.
 4. Here's a brief explanation of the three different shortcuts in the start menu:
 	1. MSYS2 Shell is used for developing software that will always run inside MSYS2.
 	2. MinGW-w64 Win32 Shell is used for developing 32-bit Windows software.
@@ -36,6 +37,14 @@ Following is a comprehensive guide to compiling discord-rs on Windows using MSYS
 	3. Move into the directory: `cd discord-rs`.
 	4. Use Cargo to build an example: `cargo build --example dj`. Be patient while it compiles.
 	5. If it compiled successfully, you are good to go.
-11. You can now create a project that depends on discord-rs with ease.
+11. Now that the example is compiling, try running it. Just a couple steps to go.
+	1. The DJ example requires FFMPEG and Youtube-dl installed, which are only needed for voice features.
+	2. Install FFMPEG using `pacman -S mingw-w64-x86_64-ffmpeg`.
+	3. Download the "Windows exe" from the [youtube-dl site](https://rg3.github.io/youtube-dl/download.html) and place it inside `/mingw64/bin`.
+	4. Run `export DISCORD_TOKEN=abcdefg`, with your bot's token instead, to set the environment variable the DJ example will read. 
+	5. Run `cargo run --example dj` to start the bot.
+	6. Join a voice channel on a server you have invited the bot to, and message `!dj a-youtube-url`.
+	7. You should hear the bot playing audio.
+12. You can now create a project that depends on discord-rs with ease.
 	1. To use the latest git version (which is often newer than the latest crates.io release), write in Cargo.toml:  
 	`discord = { git = "https://github.com/SpaceManiac/discord-rs" }`
